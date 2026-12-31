@@ -404,8 +404,8 @@ export default function VideoVocabHome(): React.JSX.Element {
                     className="prose prose-slate max-w-none
                prose-headings:font-bold
                prose-strong:text-light-on-surface
-               prose-p:leading-8
-               prose-li:leading-8"
+               prose-p:leading-5
+               prose-li:leading-5"
                     dangerouslySetInnerHTML={{
                       __html: selectedItem.detail ?? ''
                     }}
