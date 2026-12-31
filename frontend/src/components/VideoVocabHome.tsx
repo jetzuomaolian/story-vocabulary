@@ -6,7 +6,7 @@ import { useParams } from "react-router-dom";
 import type {Lesson} from "@/types/Lesson.ts";
 import type {LessonItem} from "@/types/LessonItem.ts";
 import {getLessonDetail} from "@/api/Lessons.ts";
-
+import { marked } from 'marked';
 
 export default function VideoVocabHome(): React.JSX.Element {
   const { id } = useParams<{ id: string }>();
@@ -400,14 +400,24 @@ export default function VideoVocabHome(): React.JSX.Element {
                 <span className="font-label text-label-md text-light-on-surface-variant">
                   {selectedItem.type === "word" ? "详细解释与例句" : "语句解析"}
                 </span>
+
+
                 <div
                     className="prose prose-slate max-w-none
-               prose-headings:font-bold
-               prose-strong:text-light-on-surface
-               prose-p:leading-5
-               prose-li:leading-5"
+        prose-headings:font-bold
+        prose-strong:text-light-on-surface
+        prose-p:leading-5
+        prose-li:leading-5
+        prose-code:bg-slate-100
+        prose-code:text-slate-800
+        prose-code:px-1
+        prose-code:py-0.5
+        prose-code:rounded
+        prose-code:font-normal
+        prose-code:before:content-none
+        prose-code:after:content-none"
                     dangerouslySetInnerHTML={{
-                      __html: selectedItem.detail ?? ''
+                      __html: marked.parse(selectedItem.detail ?? '')
                     }}
                 />
               </div>
